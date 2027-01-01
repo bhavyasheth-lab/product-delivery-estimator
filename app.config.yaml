@@ -1,0 +1,30 @@
+application:
+  actions: actions
+  web: web-src
+  runtimeManifest:
+    packages:
+      product-estimator:
+        license: Apache-2.0
+        actions:
+          delivery-check:
+            function: actions/delivery-check/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+            annotations:
+              require-adobe-auth: true
+              final: true
+          delivery-events:
+            function: actions/delivery-events/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              apiKey: $SERVICE_API_KEY
+            annotations:
+              require-adobe-auth: true
+              final: true
+    database:
+      auto-provision: false
+      region: amer
